@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Mentor Assist | Mentor Water Experts</title>
+  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Mentor Water Experts token system — deep water navy, aqua as the "water" tone,
+         gold as the single premium accent (spent sparingly: hairlines, send button, brand mark) */
+      --bg-0: #04141c;
+      --bg-1: #08222e;
+      --bg-2: #0c2c3a;
+
+      --glass: rgba(234, 244, 246, 0.045);
+      --glass-panel: rgba(234, 244, 246, 0.07);
+      --glass-hover: rgba(234, 244, 246, 0.11);
+      --border: rgba(210, 235, 240, 0.14);
+      --border-strong: rgba(210, 235, 240, 0.26);
+
+      --text: #eaf4f6;
+      --muted: #8fb3bd;
+      --gold: #d9b168;
+      --gold-soft: #f0d9a8;
+      --aqua: #5fd8d0;
+      --aqua-deep: #2b8f9e;
+
+      --font-display: 'Syne', ui-sans-serif, system-ui, sans-serif;
+      --font-body: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      height: 100dvh;
+      font-family: var(--font-body);
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 8%, rgba(95, 216, 208, 0.14), transparent 40%),
+        radial-gradient(ellipse at 90% 92%, rgba(217, 177, 104, 0.10), transparent 45%),
+        linear-gradient(160deg, var(--bg-0) 0%, var(--bg-1) 50%, var(--bg-2) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden; /* safe: app-shell below is height-bounded, so nothing overflows it —
+                            actual scrolling happens inside the sidebar / message list */
+      position: relative;
+    }
+
+    /* ---------- ambient signature: slow ripple rings, water without a literal droplet mascot ---------- */
+    .ripples { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+    .ripple {
+      position: absolute;
+      border: 1px solid rgba(95, 216, 208, 0.14);
+      border-radius: 50%;
+      animation: ripple-expand 9s ease-out infinite;
+    }
+    .ripple:nth-child(1) { width: 120px; height: 120px; left: 8%;  top: 68%; animation-delay: 0s; }
+    .ripple:nth-child(2) { width: 120px; height: 120px; left: 8%;  top: 68%; animation-delay: 3s; }
+    .ripple:nth-child(3) { width: 160px; height: 160px; right: 10%; top: 12%; animation-delay: 1.5s; }
+    .ripple:nth-child(4) { width: 160px; height: 160px; right: 10%; top: 12%; animation-delay: 4.5s; }
+    @keyframes ripple-expand { 0% { transform: scale(.3); opacity: 0; } 15% { opacity: .7; } 100% { transform: scale(3.2); opacity: 0; } }
+
+    body::before {
+      content: "";
+      position: fixed; inset: 0;
+      background: linear-gradient(120deg, rgba(255,255,255,0.05), transparent 35%, rgba(255,255,255,0.02));
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ---------- shell: the ONLY blur layer lives here, so it never compounds/washes out ---------- */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: min(1200px, 100%);
+      height: min(920px, calc(100dvh - 48px));
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      grid-template-rows: minmax(0, 1fr); /* bounds the row so children can size against it */
+      gap: 20px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      background: var(--glass);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      box-shadow: 0 24px 90px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      animation: mw-rise .6s ease-out;
+    }
+    @keyframes mw-rise { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: none; } }
+
+    /* inner panes: flat, no extra backdrop-filter (avoids nested-blur washout), just a tonal step up */
+    .mw-sidebar, .mw-chat-panel {
+      min-height: 0;
+      border: 1px solid var(--border);
+      background: var(--glass-panel);
+      border-radius: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* flowing gold hairline — a slow "current" along the top edge of each pane */
+    .mw-sidebar::after, .mw-chat-panel::after {
+      content: "";
+      position: absolute; top: 0; left: 22px; right: 22px; height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold) 50%, transparent 100%);
+      background-size: 220% 100%;
+      opacity: .55;
+      animation: mw-flow 7s linear infinite;
+    }
+    @keyframes mw-flow { 0% { background-position: 220% 0; } 100% { background-position: -220% 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ripple { animation: none; display: none; }
+      .app-shell { animation: none; }
+      .mw-sidebar::after, .mw-chat-panel::after { animation: none; background-position: 0 0; }
+    }
+
+    /* ---------- sidebar ---------- */
+    .mw-sidebar {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      overflow-y: auto; /* protects short viewports without touching the outer layout */
+    }
+    .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+    .logo {
+      width: 50px; height: 50px; flex-shrink: 0;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--aqua) 0%, var(--aqua-deep) 60%, var(--gold) 130%);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.14) inset, 0 14px 40px rgba(95, 216, 208, 0.22);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .logo svg { width: 24px; height: 24px; }
+    .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; line-height: 1.15; }
+    .brand-tag { font-size: .7rem; letter-spacing: .08em; text-transform: uppercase; color: var(--gold-soft); margin-top: 3px; }
+
+    h1 {
+      font-family: var(--font-display);
+      margin: 0;
+      font-size: 1.6rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    h1 span {
+      background: linear-gradient(120deg, var(--aqua), var(--gold-soft));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .subtitle { margin: 12px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      margin-top: 16px; padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--glass-hover);
+      border: 1px solid var(--border-strong);
+      font-size: .78rem;
+      width: fit-content;
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--aqua);
+      box-shadow: 0 0 10px 2px rgba(95, 216, 208, 0.6);
+      animation: mw-pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes mw-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+    @media (prefers-reduced-motion: reduce) { .status-dot { animation: none; } }
+
+    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong), transparent); margin: 2px 0; }
+
+    .service-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+    .service-list li {
+      display: flex; align-items: center; gap: 12px;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      font-size: .84rem;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .service-list li:hover { background: var(--glass-hover); border-color: var(--border-strong); transform: translateX(2px); }
+    .service-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+
+    .sidebar-footer { font-size: .72rem; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sidebar-footer strong { color: var(--gold-soft); font-weight: 600; }
+
+    /* ---------- chat panel ---------- */
+    .mw-chat-panel { display: flex; flex-direction: column; }
+
+    .mw-chat-top {
+      flex-shrink: 0;
+      padding: 18px 24px;
+      display: flex; align-items: center; gap: 13px;
+      border-bottom: 1px solid var(--border);
+    }
+    .chat-avatar {
+      width: 40px; height: 40px; flex-shrink: 0;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-soft));
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-weight: 700; color: var(--bg-0); font-size: .85rem;
+    }
+    .chat-header-text { line-height: 1.3; min-width: 0; }
+    .chat-header-text h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+    .chat-header-text .desc { font-size: .76rem; color: var(--muted); }
+
+    /* mount point — must stay height-bounded (flex:1 + min-height:0) so the widget's own
+       .chat-body{overflow-y:auto} actually has something finite to scroll within */
+    #n8n-chat { flex: 1; min-height: 0; }
+
+    /* =========================================================================
+       @n8n/chat theming — variable names verified against the installed package
+       (dist/style.css :root block). A few of these use a DOUBLE dash before
+       "primary"/"secondary" (--chat--color--primary), which is easy to miss.
+       ========================================================================= */
+    #n8n-chat {
+      --chat--color--primary: var(--aqua-deep);
+      --chat--color--primary-shade-50: var(--aqua);
+      --chat--color--primary--shade-100: #1f6b76;
+      --chat--color--secondary: var(--gold);
+      --chat--color-secondary-shade-50: var(--gold-soft);
+
+      --chat--color-white: var(--text);
+      --chat--color-light: var(--glass);
+      --chat--color-light-shade-50: var(--glass-panel);
+      --chat--color-light-shade-100: var(--glass-hover);
+      --chat--color-medium: var(--muted);
+      --chat--color-dark: var(--bg-0);
+      --chat--color-disabled: rgba(234, 244, 246, 0.28);
+      --chat--color-typing: var(--muted);
+
+      --chat--spacing: 1rem;
+      --chat--border-radius: 16px;
+      --chat--transition-duration: .2s;
+      --chat--font-family: var(--font-body);
+
+      /* body: fully transparent so the panel behind shows through cleanly — no stacked blur */
+      --chat--body--background: transparent;
+
+      /* internal header is hidden below in favor of our own .mw-chat-top bar */
+      --chat--message--font-size: .92rem;
+      --chat--message--padding: .7rem 1rem;
+      --chat--message--border-radius: 16px;
+      --chat--message-line-height: 1.55;
+      --chat--message--margin-bottom: .5rem;
+      --chat--message--bot--background: var(--glass-panel);
+      --chat--message--bot--color: var(--text);
+      --chat--message--bot--border: 1px solid var(--border);
+      --chat--message--user--background: linear-gradient(135deg, var(--aqua-deep), var(--gold));
+      --chat--message--user--color: #04141c;
+      --chat--message--user--border: none;
+      --chat--message--pre--background: rgba(0, 0, 0, .35);
+      --chat--messages-list--padding: 20px;
+
+      --chat--textarea--height: 44px;
+      --chat--textarea--max-height: 160px;
+
+      --chat--input--background: transparent;
+      --chat--input--border: 0;
+      --chat--input--border-radius: 0;
+      --chat--input--padding: 10px 4px;
+      --chat--input--text-color: var(--text);
+      --chat--input--border-active: 0;
+
+      --chat--input--container--background: var(--glass-panel);
+      --chat--input--container--border: 1px solid var(--border);
+      --chat--input--container--border-radius: 999px;
+      --chat--input--container--padding: 6px 6px 6px 18px;
+
+      --chat--input--send--button--background: linear-gradient(135deg, var(--aqua-deep), var(--gold));
+      --chat--input--send--button--color: var(--bg-0);
+      --chat--input--send--button--background-hover: linear-gradient(135deg, var(--aqua), var(--gold-soft));
+      --chat--input--send--button--color-hover: var(--bg-0);
+      --chat--input--file--button--background: transparent;
+      --chat--input--file--button--color: var(--muted);
+      --chat--input--file--button--background-hover: var(--glass-hover);
+      --chat--input--file--button--color-hover: var(--gold);
+
+      --chat--footer--background: transparent;
+      --chat--footer--border-top: 1px solid var(--border);
+      --chat--footer--padding: 14px 18px 18px;
+
+      --chat--toggle--background: var(--gold);
+      --chat--toggle--hover--background: var(--gold-soft);
+      --chat--toggle--active--background: var(--aqua);
+      --chat--toggle--color: var(--bg-0);
+    }
+
+    /* our own top bar replaces theirs, so hide the widget's built-in heading */
+    #n8n-chat .chat-header { display: none; }
+
+    /* remove third-party branding */
+    #n8n-chat .chat-powered-by { display: none !important; }
+
+    /* real class names confirmed from the package — safe to target directly */
+    #n8n-chat .chat-input-send-button,
+    #n8n-chat .chat-input-file-button { border-radius: 50%; }
+
+    /* defensive: the bundled syntax highlighter ships a hardcoded light theme;
+       keep any code block from flashing white inside an otherwise dark bubble */
+    #n8n-chat pre code.hljs, #n8n-chat .hljs { background: rgba(0, 0, 0, .35) !important; color: var(--text) !important; }
+
+    #n8n-chat ::-webkit-scrollbar { width: 8px; }
+    #n8n-chat ::-webkit-scrollbar-track { background: transparent; }
+    #n8n-chat ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+    .mw-sidebar::-webkit-scrollbar { width: 6px; }
+    .mw-sidebar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+
+    /* ---------- responsive: mobile becomes an edge-to-edge, chat-first single view ---------- */
+    @media (max-width: 860px) {
+      body { padding: 0; }
+      .app-shell {
+        width: 100%;
+        height: 100vh;
+        height: 100dvh;
+        grid-template-columns: 1fr;
+        border-radius: 0;
+        border: none;
+        padding: 0;
+        gap: 0;
+      }
+      .mw-sidebar { display: none; } /* brand identity carries through the chat header below on mobile */
+      .mw-chat-panel { border-radius: 0; border: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ripples">
+    <div class="ripple"></div><div class="ripple"></div><div class="ripple"></div><div class="ripple"></div>
+  </div>
+
+  <div class="app-shell">
+
+    <aside class="mw-sidebar">
+      <div>
+        <div class="brand">
+          <div class="logo">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C12 2 5 10.5 5 15.2C5 19.1 8.1 22 12 22C15.9 22 19 19.1 19 15.2C19 10.5 12 2 12 2Z" fill="#04141c" fill-opacity="0.85"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-name">Mentor Water<br/>Experts&reg;</div>
+            <div class="brand-tag">Water &amp; Energy Solutions</div>
+          </div>
+        </div>
+
+        <h1>Meet <span>Mentor Assist</span></h1>
+        <p class="subtitle">
+          Your product assistant for STPs, ETPs, WTPs, RO systems, pools,
+          fountains, and solar &amp; heat pump solutions — here to help you
+          find the right fit and book a consultation.
+        </p>
+
+        <div class="status-pill"><span class="status-dot"></span> Mentor Assist is online</div>
+
+        <div class="divider" style="margin: 22px 0;"></div>
+
+        <ul class="service-list">
+          <li><span class="service-dot"></span> Sewage &amp; Effluent Treatment</li>
+          <li><span class="service-dot"></span> Water Treatment Plants</li>
+          <li><span class="service-dot"></span> Commercial RO Systems</li>
+          <li><span class="service-dot"></span> Pools, Fountains &amp; Jacuzzis</li>
+          <li><span class="service-dot"></span> Solar &amp; Heat Pump Systems</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="divider" style="margin-bottom: 14px;"></div>
+        <div class="sidebar-footer">
+          <span>Mentor Group &middot; Dehradun</span>
+          <strong>mentorwaterexperts.com</strong>
+        </div>
+      </div>
+    </aside>
+
+    <main class="mw-chat-panel">
+      <div class="mw-chat-top">
+        <div class="chat-avatar">MA</div>
+        <div class="chat-header-text">
+          <h2>Mentor Assist</h2>
+          <div class="desc">Typically replies in a few seconds</div>
+        </div>
+      </div>
+      <div id="n8n-chat" role="region" aria-label="Chat with Mentor Assist"></div>
+    </main>
+
+  </div>
+
+  <script type="module">
+    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+
+    createChat({
+      webhookUrl: 'YOUR_N8N_WEBHOOK_URL_HERE',
+      target: '#n8n-chat',
+      mode: 'fullscreen',
+      showWelcomeScreen: false,
+      loadPreviousSession: false, // flip to true once the webhook handles the "loadPreviousSession" action
+      initialMessages: [
+        'Namaste! I\'m Mentor Assist, from Mentor Water Experts. 🌊',
+        'Tell me a bit about your project and I\'ll help you find the right solution.'
+      ],
+      i18n: {
+        en: {
+          title: 'Mentor Assist',
+          subtitle: 'Mentor Water Experts',
+          footer: '',
+          getStarted: 'New Conversation',
+          inputPlaceholder: 'Type your message...',
+          closeButtonTooltip: 'Close',
+        },
+      },
+      // n8n's own Chat Trigger node defaults to these two field names —
+      // change only if your webhook expects different keys:
+      // chatInputKey: 'chatInput',
+      // chatSessionKey: 'sessionId',
+    });
+  </script>
+
+</body>
+</html>

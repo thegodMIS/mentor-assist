@@ -10,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
+      /* Mentor Water Experts token system */
       --bg-0: #04141c;
       --bg-1: #08222e;
       --bg-2: #0c2c3a;
@@ -52,6 +53,7 @@
       position: relative;
     }
 
+    /* Ambient signature: slow ripple rings */
     .ripples { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
     .ripple {
       position: absolute;
@@ -73,6 +75,7 @@
       z-index: 0;
     }
 
+    /* App Shell Container */
     .app-shell {
       position: relative;
       z-index: 1;
@@ -102,6 +105,7 @@
       overflow: hidden;
     }
 
+    /* Slow ambient hairline animation along the top edge */
     .mw-sidebar::after, .mw-chat-panel::after {
       content: "";
       position: absolute; top: 0; left: 22px; right: 22px; height: 1px;
@@ -118,6 +122,7 @@
       .mw-sidebar::after, .mw-chat-panel::after { animation: none; background-position: 0 0; }
     }
 
+    /* Sidebar Content styling */
     .mw-sidebar {
       padding: 26px;
       display: flex;
@@ -187,6 +192,7 @@
     .sidebar-footer { font-size: .72rem; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .sidebar-footer strong { color: var(--gold-soft); font-weight: 600; }
 
+    /* Chat layout styling */
     .mw-chat-panel { display: flex; flex-direction: column; }
 
     .mw-chat-top {
@@ -206,7 +212,6 @@
     .chat-header-text h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
     .chat-header-text .desc { font-size: .76rem; color: var(--muted); }
 
-    /* FIX: Added relative structural containment layout context */
     #n8n-chat { 
       flex: 1; 
       min-height: 0; 
@@ -214,6 +219,9 @@
       display: block;
     }
 
+    /* =========================================================================
+       @n8n/chat widget tokens configuration blocks
+       ========================================================================= */
     #n8n-chat {
       --chat--color--primary: var(--aqua-deep);
       --chat--color--primary-shade-50: var(--aqua);
@@ -242,12 +250,17 @@
       --chat--message--border-radius: 16px;
       --chat--message-line-height: 1.55;
       --chat--message--margin-bottom: .5rem;
+      
+      /* Bot messages */
       --chat--message--bot--background: var(--glass-panel);
       --chat--message--bot--color: var(--text);
       --chat--message--bot--border: 1px solid var(--border);
-      --chat--message--user--background: linear-gradient(135deg, var(--aqua-deep), var(--gold));
+      
+      /* FIX: Swapped out broken image linear-gradient for solid high-contrast theme color */
+      --chat--message--user--background: var(--aqua);
       --chat--message--user--color: #04141c;
       --chat--message--user--border: none;
+      
       --chat--message--pre--background: rgba(0, 0, 0, .35);
       --chat--messages-list--padding: 20px;
 
@@ -266,9 +279,10 @@
       --chat--input--container--border-radius: 999px;
       --chat--input--container--padding: 6px 6px 6px 18px;
 
-      --chat--input--send--button--background: linear-gradient(135deg, var(--aqua-deep), var(--gold));
+      /* FIX: Standardized inputs action triggers colors safely */
+      --chat--input--send--button--background: var(--aqua);
       --chat--input--send--button--color: var(--bg-0);
-      --chat--input--send--button--background-hover: linear-gradient(135deg, var(--aqua), var(--gold-soft));
+      --chat--input--send--button--background-hover: var(--gold);
       --chat--input--send--button--color-hover: var(--bg-0);
       --chat--input--file--button--background: transparent;
       --chat--input--file--button--color: var(--muted);
@@ -285,7 +299,7 @@
       --chat--toggle--color: var(--bg-0);
     }
 
-    /* FIX: Deep injection logic to penetrate the widget's shadow host styling */
+    /* Target n8n encapsulated shadow boundaries tags */
     #n8n-chat::part(header) { display: none !important; }
     #n8n-chat::part(powered-by) { display: none !important; }
 
@@ -382,7 +396,6 @@
     import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
 
     createChat({
-      // FIX: Replaced explicit production webhook destination target path
       webhookUrl: 'https://n8n.srv1745761.hstgr.cloud/webhook/c1d3ad7f-a913-4380-973e-6511f6b7e60d/chat',
       target: '#n8n-chat',
       mode: 'fullscreen',

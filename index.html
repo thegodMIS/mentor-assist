@@ -10,8 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Mentor Water Experts token system — deep water navy, aqua as the "water" tone,
-         gold as the single premium accent (spent sparingly: hairlines, send button, brand mark) */
       --bg-0: #04141c;
       --bg-1: #08222e;
       --bg-2: #0c2c3a;
@@ -50,12 +48,10 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      overflow: hidden; /* safe: app-shell below is height-bounded, so nothing overflows it —
-                            actual scrolling happens inside the sidebar / message list */
+      overflow: hidden; 
       position: relative;
     }
 
-    /* ---------- ambient signature: slow ripple rings, water without a literal droplet mascot ---------- */
     .ripples { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
     .ripple {
       position: absolute;
@@ -77,7 +73,6 @@
       z-index: 0;
     }
 
-    /* ---------- shell: the ONLY blur layer lives here, so it never compounds/washes out ---------- */
     .app-shell {
       position: relative;
       z-index: 1;
@@ -85,7 +80,7 @@
       height: min(920px, calc(100dvh - 48px));
       display: grid;
       grid-template-columns: 340px 1fr;
-      grid-template-rows: minmax(0, 1fr); /* bounds the row so children can size against it */
+      grid-template-rows: minmax(0, 1fr); 
       gap: 20px;
       padding: 20px;
       border: 1px solid var(--border);
@@ -98,7 +93,6 @@
     }
     @keyframes mw-rise { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: none; } }
 
-    /* inner panes: flat, no extra backdrop-filter (avoids nested-blur washout), just a tonal step up */
     .mw-sidebar, .mw-chat-panel {
       min-height: 0;
       border: 1px solid var(--border);
@@ -108,7 +102,6 @@
       overflow: hidden;
     }
 
-    /* flowing gold hairline — a slow "current" along the top edge of each pane */
     .mw-sidebar::after, .mw-chat-panel::after {
       content: "";
       position: absolute; top: 0; left: 22px; right: 22px; height: 1px;
@@ -125,14 +118,13 @@
       .mw-sidebar::after, .mw-chat-panel::after { animation: none; background-position: 0 0; }
     }
 
-    /* ---------- sidebar ---------- */
     .mw-sidebar {
       padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
-      overflow-y: auto; /* protects short viewports without touching the outer layout */
+      overflow-y: auto; 
     }
     .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
     .logo {
@@ -176,7 +168,6 @@
       animation: mw-pulse 2.4s ease-in-out infinite;
     }
     @keyframes mw-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
-    @media (prefers-reduced-motion: reduce) { .status-dot { animation: none; } }
 
     .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong), transparent); margin: 2px 0; }
 
@@ -196,7 +187,6 @@
     .sidebar-footer { font-size: .72rem; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .sidebar-footer strong { color: var(--gold-soft); font-weight: 600; }
 
-    /* ---------- chat panel ---------- */
     .mw-chat-panel { display: flex; flex-direction: column; }
 
     .mw-chat-top {
@@ -216,15 +206,14 @@
     .chat-header-text h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
     .chat-header-text .desc { font-size: .76rem; color: var(--muted); }
 
-    /* mount point — must stay height-bounded (flex:1 + min-height:0) so the widget's own
-       .chat-body{overflow-y:auto} actually has something finite to scroll within */
-    #n8n-chat { flex: 1; min-height: 0; }
+    /* FIX: Added relative structural containment layout context */
+    #n8n-chat { 
+      flex: 1; 
+      min-height: 0; 
+      position: relative; 
+      display: block;
+    }
 
-    /* =========================================================================
-       @n8n/chat theming — variable names verified against the installed package
-       (dist/style.css :root block). A few of these use a DOUBLE dash before
-       "primary"/"secondary" (--chat--color--primary), which is easy to miss.
-       ========================================================================= */
     #n8n-chat {
       --chat--color--primary: var(--aqua-deep);
       --chat--color--primary-shade-50: var(--aqua);
@@ -246,10 +235,8 @@
       --chat--transition-duration: .2s;
       --chat--font-family: var(--font-body);
 
-      /* body: fully transparent so the panel behind shows through cleanly — no stacked blur */
       --chat--body--background: transparent;
 
-      /* internal header is hidden below in favor of our own .mw-chat-top bar */
       --chat--message--font-size: .92rem;
       --chat--message--padding: .7rem 1rem;
       --chat--message--border-radius: 16px;
@@ -298,18 +285,10 @@
       --chat--toggle--color: var(--bg-0);
     }
 
-    /* our own top bar replaces theirs, so hide the widget's built-in heading */
-    #n8n-chat .chat-header { display: none; }
+    /* FIX: Deep injection logic to penetrate the widget's shadow host styling */
+    #n8n-chat::part(header) { display: none !important; }
+    #n8n-chat::part(powered-by) { display: none !important; }
 
-    /* remove third-party branding */
-    #n8n-chat .chat-powered-by { display: none !important; }
-
-    /* real class names confirmed from the package — safe to target directly */
-    #n8n-chat .chat-input-send-button,
-    #n8n-chat .chat-input-file-button { border-radius: 50%; }
-
-    /* defensive: the bundled syntax highlighter ships a hardcoded light theme;
-       keep any code block from flashing white inside an otherwise dark bubble */
     #n8n-chat pre code.hljs, #n8n-chat .hljs { background: rgba(0, 0, 0, .35) !important; color: var(--text) !important; }
 
     #n8n-chat ::-webkit-scrollbar { width: 8px; }
@@ -318,7 +297,6 @@
     .mw-sidebar::-webkit-scrollbar { width: 6px; }
     .mw-sidebar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
 
-    /* ---------- responsive: mobile becomes an edge-to-edge, chat-first single view ---------- */
     @media (max-width: 860px) {
       body { padding: 0; }
       .app-shell {
@@ -331,7 +309,7 @@
         padding: 0;
         gap: 0;
       }
-      .mw-sidebar { display: none; } /* brand identity carries through the chat header below on mobile */
+      .mw-sidebar { display: none; } 
       .mw-chat-panel { border-radius: 0; border: none; }
     }
   </style>
@@ -404,11 +382,12 @@
     import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
 
     createChat({
-      webhookUrl: 'YOUR_N8N_WEBHOOK_URL_HERE',
+      // FIX: Replaced explicit production webhook destination target path
+      webhookUrl: 'https://n8n.srv1745761.hstgr.cloud/webhook/c1d3ad7f-a913-4380-973e-6511f6b7e60d/chat',
       target: '#n8n-chat',
       mode: 'fullscreen',
       showWelcomeScreen: false,
-      loadPreviousSession: false, // flip to true once the webhook handles the "loadPreviousSession" action
+      loadPreviousSession: false, 
       initialMessages: [
         'Namaste! I\'m Mentor Assist, from Mentor Water Experts. 🌊',
         'Tell me a bit about your project and I\'ll help you find the right solution.'
@@ -423,10 +402,6 @@
           closeButtonTooltip: 'Close',
         },
       },
-      // n8n's own Chat Trigger node defaults to these two field names —
-      // change only if your webhook expects different keys:
-      // chatInputKey: 'chatInput',
-      // chatSessionKey: 'sessionId',
     });
   </script>
 

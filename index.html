@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Mentor Assist | Mentor Water Experts</title>
-  <link href="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/style.css" rel="stylesheet" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      /* Mentor Water Experts token system */
       --bg-0: #04141c;
       --bg-1: #08222e;
       --bg-2: #0c2c3a;
@@ -49,11 +49,10 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
-      overflow: hidden; 
+      overflow: hidden;
       position: relative;
     }
 
-    /* Ambient signature: slow ripple rings */
     .ripples { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
     .ripple {
       position: absolute;
@@ -65,7 +64,12 @@
     .ripple:nth-child(2) { width: 120px; height: 120px; left: 8%;  top: 68%; animation-delay: 3s; }
     .ripple:nth-child(3) { width: 160px; height: 160px; right: 10%; top: 12%; animation-delay: 1.5s; }
     .ripple:nth-child(4) { width: 160px; height: 160px; right: 10%; top: 12%; animation-delay: 4.5s; }
-    @keyframes ripple-expand { 0% { transform: scale(.3); opacity: 0; } 15% { opacity: .7; } 100% { transform: scale(3.2); opacity: 0; } }
+
+    @keyframes ripple-expand {
+      0% { transform: scale(.3); opacity: 0; }
+      15% { opacity: .7; }
+      100% { transform: scale(3.2); opacity: 0; }
+    }
 
     body::before {
       content: "";
@@ -75,7 +79,6 @@
       z-index: 0;
     }
 
-    /* App Shell Container */
     .app-shell {
       position: relative;
       z-index: 1;
@@ -83,7 +86,7 @@
       height: min(920px, calc(100dvh - 48px));
       display: grid;
       grid-template-columns: 340px 1fr;
-      grid-template-rows: minmax(0, 1fr); 
+      grid-template-rows: minmax(0, 1fr);
       gap: 20px;
       padding: 20px;
       border: 1px solid var(--border);
@@ -94,7 +97,11 @@
       box-shadow: 0 24px 90px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       animation: mw-rise .6s ease-out;
     }
-    @keyframes mw-rise { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: none; } }
+
+    @keyframes mw-rise {
+      from { opacity: 0; transform: translateY(10px) scale(.99); }
+      to { opacity: 1; transform: none; }
+    }
 
     .mw-sidebar, .mw-chat-panel {
       min-height: 0;
@@ -105,7 +112,6 @@
       overflow: hidden;
     }
 
-    /* Slow ambient hairline animation along the top edge */
     .mw-sidebar::after, .mw-chat-panel::after {
       content: "";
       position: absolute; top: 0; left: 22px; right: 22px; height: 1px;
@@ -113,24 +119,23 @@
       background-size: 220% 100%;
       opacity: .55;
       animation: mw-flow 7s linear infinite;
-    }
-    @keyframes mw-flow { 0% { background-position: 220% 0; } 100% { background-position: -220% 0; } }
-
-    @media (prefers-reduced-motion: reduce) {
-      .ripple { animation: none; display: none; }
-      .app-shell { animation: none; }
-      .mw-sidebar::after, .mw-chat-panel::after { animation: none; background-position: 0 0; }
+      pointer-events: none;
     }
 
-    /* Sidebar Content styling */
+    @keyframes mw-flow {
+      0% { background-position: 220% 0; }
+      100% { background-position: -220% 0; }
+    }
+
     .mw-sidebar {
       padding: 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
-      overflow-y: auto; 
+      overflow-y: auto;
     }
+
     .brand { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
     .logo {
       width: 50px; height: 50px; flex-shrink: 0;
@@ -151,11 +156,20 @@
       line-height: 1.2;
       letter-spacing: -0.01em;
     }
+
     h1 span {
       background: linear-gradient(120deg, var(--aqua), var(--gold-soft));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
-    .subtitle { margin: 12px 0 0; color: var(--muted); font-size: .92rem; line-height: 1.55; }
+
+    .subtitle {
+      margin: 12px 0 0;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.55;
+    }
 
     .status-pill {
       display: inline-flex; align-items: center; gap: 8px;
@@ -166,17 +180,34 @@
       font-size: .78rem;
       width: fit-content;
     }
+
     .status-dot {
       width: 8px; height: 8px; border-radius: 50%;
       background: var(--aqua);
       box-shadow: 0 0 10px 2px rgba(95, 216, 208, 0.6);
       animation: mw-pulse 2.4s ease-in-out infinite;
     }
-    @keyframes mw-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
 
-    .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong), transparent); margin: 2px 0; }
+    @keyframes mw-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: .45; }
+    }
 
-    .service-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+      margin: 2px 0;
+    }
+
+    .service-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
     .service-list li {
       display: flex; align-items: center; gap: 12px;
       padding: 11px 14px;
@@ -186,130 +217,267 @@
       font-size: .84rem;
       transition: background .2s ease, border-color .2s ease, transform .2s ease;
     }
-    .service-list li:hover { background: var(--glass-hover); border-color: var(--border-strong); transform: translateX(2px); }
+
+    .service-list li:hover {
+      background: var(--glass-hover);
+      border-color: var(--border-strong);
+      transform: translateX(2px);
+    }
+
     .service-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
 
-    .sidebar-footer { font-size: .72rem; color: var(--muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sidebar-footer {
+      font-size: .72rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
     .sidebar-footer strong { color: var(--gold-soft); font-weight: 600; }
 
-    /* Chat layout styling */
-    .mw-chat-panel { display: flex; flex-direction: column; }
+    .mw-chat-panel {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
 
     .mw-chat-top {
       flex-shrink: 0;
       padding: 18px 24px;
-      display: flex; align-items: center; gap: 13px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
       border-bottom: 1px solid var(--border);
     }
+
     .chat-avatar {
       width: 40px; height: 40px; flex-shrink: 0;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--gold), var(--gold-soft));
       display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-display); font-weight: 700; color: var(--bg-0); font-size: .85rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--bg-0);
+      font-size: .85rem;
     }
+
     .chat-header-text { line-height: 1.3; min-width: 0; }
     .chat-header-text h2 { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
     .chat-header-text .desc { font-size: .76rem; color: var(--muted); }
 
-    #n8n-chat { 
-      flex: 1; 
-      min-height: 0; 
-      position: relative; 
+    .chat-status-row {
+      padding: 12px 24px 0;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .mini-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: .74rem;
+      color: var(--muted);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .mini-pill b { color: var(--gold-soft); font-weight: 600; }
+
+    .chat-window {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 18px 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+
+    .message {
+      display: flex;
+      width: 100%;
+      align-items: flex-end;
+      gap: 10px;
+      animation: msg-in .2s ease-out;
+    }
+
+    @keyframes msg-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .message.bot { justify-content: flex-start; }
+    .message.user { justify-content: flex-end; }
+
+    .bubble {
+      max-width: min(86%, 720px);
+      border-radius: 18px;
+      padding: 12px 14px;
+      line-height: 1.55;
+      font-size: .93rem;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      border: 1px solid var(--border);
+    }
+
+    .bot .bubble {
+      background: var(--glass-panel);
+      color: var(--text);
+      border-bottom-left-radius: 8px;
+    }
+
+    .user .bubble {
+      background: var(--aqua);
+      color: var(--bg-0);
+      border: none;
+      border-bottom-right-radius: 8px;
+    }
+
+    .bubble small {
       display: block;
+      margin-top: 6px;
+      color: inherit;
+      opacity: .8;
+      font-size: .75rem;
     }
 
-    /* =========================================================================
-       @n8n/chat widget tokens configuration blocks
-       ========================================================================= */
-    #n8n-chat {
-      --chat--color--primary: var(--aqua-deep);
-      --chat--color--primary-shade-50: var(--aqua);
-      --chat--color--primary--shade-100: #1f6b76;
-      --chat--color--secondary: var(--gold);
-      --chat--color-secondary-shade-50: var(--gold-soft);
-
-      --chat--color-white: var(--text);
-      --chat--color-light: var(--glass);
-      --chat--color-light-shade-50: var(--glass-panel);
-      --chat--color-light-shade-100: var(--glass-hover);
-      --chat--color-medium: var(--muted);
-      --chat--color-dark: var(--bg-0);
-      --chat--color-disabled: rgba(234, 244, 246, 0.28);
-      --chat--color-typing: var(--muted);
-
-      --chat--spacing: 1rem;
-      --chat--border-radius: 16px;
-      --chat--transition-duration: .2s;
-      --chat--font-family: var(--font-body);
-
-      --chat--body--background: transparent;
-
-      --chat--message--font-size: .92rem;
-      --chat--message--padding: .7rem 1rem;
-      --chat--message--border-radius: 16px;
-      --chat--message-line-height: 1.55;
-      --chat--message--margin-bottom: .5rem;
-      
-      /* Bot messages */
-      --chat--message--bot--background: var(--glass-panel);
-      --chat--message--bot--color: var(--text);
-      --chat--message--bot--border: 1px solid var(--border);
-      
-      /* FIX: Swapped out broken image linear-gradient for solid high-contrast theme color */
-      --chat--message--user--background: var(--aqua);
-      --chat--message--user--color: #04141c;
-      --chat--message--user--border: none;
-      
-      --chat--message--pre--background: rgba(0, 0, 0, .35);
-      --chat--messages-list--padding: 20px;
-
-      --chat--textarea--height: 44px;
-      --chat--textarea--max-height: 160px;
-
-      --chat--input--background: transparent;
-      --chat--input--border: 0;
-      --chat--input--border-radius: 0;
-      --chat--input--padding: 10px 4px;
-      --chat--input--text-color: var(--text);
-      --chat--input--border-active: 0;
-
-      --chat--input--container--background: var(--glass-panel);
-      --chat--input--container--border: 1px solid var(--border);
-      --chat--input--container--border-radius: 999px;
-      --chat--input--container--padding: 6px 6px 6px 18px;
-
-      /* FIX: Standardized inputs action triggers colors safely */
-      --chat--input--send--button--background: var(--aqua);
-      --chat--input--send--button--color: var(--bg-0);
-      --chat--input--send--button--background-hover: var(--gold);
-      --chat--input--send--button--color-hover: var(--bg-0);
-      --chat--input--file--button--background: transparent;
-      --chat--input--file--button--color: var(--muted);
-      --chat--input--file--button--background-hover: var(--glass-hover);
-      --chat--input--file--button--color-hover: var(--gold);
-
-      --chat--footer--background: transparent;
-      --chat--footer--border-top: 1px solid var(--border);
-      --chat--footer--padding: 14px 18px 18px;
-
-      --chat--toggle--background: var(--gold);
-      --chat--toggle--hover--background: var(--gold-soft);
-      --chat--toggle--active--background: var(--aqua);
-      --chat--toggle--color: var(--bg-0);
+    .bubble-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: .94rem;
     }
 
-    /* Target n8n encapsulated shadow boundaries tags */
-    #n8n-chat::part(header) { display: none !important; }
-    #n8n-chat::part(powered-by) { display: none !important; }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
 
-    #n8n-chat pre code.hljs, #n8n-chat .hljs { background: rgba(0, 0, 0, .35) !important; color: var(--text) !important; }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: .86rem;
+      transition: .18s ease;
+      font-family: inherit;
+    }
 
-    #n8n-chat ::-webkit-scrollbar { width: 8px; }
-    #n8n-chat ::-webkit-scrollbar-track { background: transparent; }
-    #n8n-chat ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
-    .mw-sidebar::-webkit-scrollbar { width: 6px; }
-    .mw-sidebar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 8px; }
+    .chip:hover, .chip.active {
+      background: var(--aqua);
+      color: var(--bg-0);
+      border-color: transparent;
+    }
+
+    .typing {
+      display: inline-flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .typing span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--muted);
+      opacity: .4;
+      animation: blink 1.4s infinite ease-in-out;
+    }
+
+    .typing span:nth-child(2) { animation-delay: .18s; }
+    .typing span:nth-child(3) { animation-delay: .36s; }
+
+    @keyframes blink {
+      0%, 80%, 100% { transform: translateY(0); opacity: .35; }
+      40% { transform: translateY(-2px); opacity: 1; }
+    }
+
+    .composer {
+      flex-shrink: 0;
+      padding: 14px 24px 18px;
+      border-top: 1px solid var(--border);
+      margin-top: 12px;
+      background: linear-gradient(180deg, transparent, rgba(4, 20, 28, .12));
+    }
+
+    .composer-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .composer input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--glass-panel);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 999px;
+      outline: none;
+      font: inherit;
+    }
+
+    .composer input::placeholder { color: rgba(143, 179, 189, .82); }
+
+    .composer input:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .send-btn, .reset-btn {
+      border: none;
+      border-radius: 999px;
+      padding: 14px 16px;
+      font: inherit;
+      cursor: pointer;
+      transition: .18s ease;
+      white-space: nowrap;
+    }
+
+    .send-btn {
+      background: var(--aqua);
+      color: var(--bg-0);
+      font-weight: 700;
+      min-width: 104px;
+    }
+
+    .send-btn:hover { background: var(--gold); }
+    .send-btn:disabled { opacity: .45; cursor: not-allowed; }
+
+    .reset-btn {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding-inline: 14px;
+    }
+
+    .reset-btn:hover { background: var(--glass-hover); border-color: var(--border-strong); }
+
+    .hint-row {
+      margin-top: 10px;
+      font-size: .76rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .hint-row strong { color: var(--gold-soft); font-weight: 600; }
+
+    .hidden { display: none !important; }
 
     @media (max-width: 860px) {
       body { padding: 0; }
@@ -323,19 +491,30 @@
         padding: 0;
         gap: 0;
       }
-      .mw-sidebar { display: none; } 
+      .mw-sidebar { display: none; }
       .mw-chat-panel { border-radius: 0; border: none; }
+      .chat-window, .composer, .chat-status-row, .mw-chat-top { padding-left: 16px; padding-right: 16px; }
+      .bubble { max-width: 92%; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ripple { animation: none; display: none; }
+      .app-shell { animation: none; }
+      .mw-sidebar::after, .mw-chat-panel::after { animation: none; background-position: 0 0; }
+      .message { animation: none; }
+      .typing span { animation: none; }
     }
   </style>
 </head>
 <body>
-
   <div class="ripples">
-    <div class="ripple"></div><div class="ripple"></div><div class="ripple"></div><div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
+    <div class="ripple"></div>
   </div>
 
   <div class="app-shell">
-
     <aside class="mw-sidebar">
       <div>
         <div class="brand">
@@ -384,39 +563,412 @@
         <div class="chat-avatar">MA</div>
         <div class="chat-header-text">
           <h2>Mentor Assist</h2>
-          <div class="desc">Typically replies in a few seconds</div>
+          <div class="desc">Choose product → category → ask your question</div>
         </div>
       </div>
-      <div id="n8n-chat" role="region" aria-label="Chat with Mentor Assist"></div>
-    </main>
 
+      <div class="chat-status-row" id="statusRow">
+        <div class="mini-pill">Step 1: <b>Product</b></div>
+        <div class="mini-pill">Step 2: <b>Category</b></div>
+        <div class="mini-pill">Step 3: <b>Question</b></div>
+      </div>
+
+      <div class="chat-window" id="chatWindow"></div>
+
+      <div class="composer">
+        <div class="composer-row">
+          <input id="messageInput" type="text" placeholder="Choose a product first..." disabled />
+          <button class="send-btn" id="sendBtn" disabled>Send</button>
+          <button class="reset-btn" id="resetBtn" type="button">Reset</button>
+        </div>
+        <div class="hint-row">
+          <span id="selectionHint">No selection yet.</span>
+          <span><strong>Tip:</strong> click the chips inside the chat</span>
+        </div>
+      </div>
+    </main>
   </div>
 
-  <script type="module">
-    import { createChat } from 'https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.bundle.es.js';
+  <script>
+    const WEBHOOK_URL = "https://n8n.srv1745761.hstgr.cloud/webhook/c1d3ad7f-a913-4380-973e-6511f6b7e60d/chat";
 
-    createChat({
-      webhookUrl: 'https://n8n.srv1745761.hstgr.cloud/webhook/c1d3ad7f-a913-4380-973e-6511f6b7e60d/chat',
-      target: '#n8n-chat',
-      mode: 'fullscreen',
-      showWelcomeScreen: false,
-      loadPreviousSession: false, 
-      initialMessages: [
-        'Namaste! I\'m Mentor Assist, from Mentor Water Experts. 🌊',
-        'Tell me a bit about your project and I\'ll help you find the right solution.'
-      ],
-      i18n: {
-        en: {
-          title: 'Mentor Assist',
-          subtitle: 'Mentor Water Experts',
-          footer: '',
-          getStarted: 'New Conversation',
-          inputPlaceholder: 'Type your message...',
-          closeButtonTooltip: 'Close',
+    const PRODUCTS = [
+      "STP",
+      "POOL",
+      "WATER SOFTENER",
+      "IND.R.O.",
+      "WTP",
+      "FOUNTAIN",
+      "SOLAR-SWH",
+      "SOLAR-SPV",
+      "SOLAR-MSSY"
+    ];
+
+    const CATEGORIES = {
+      "STP": ["financial", "technical", "operational", "regulatory", "behavioral", "comparison", "trust"],
+      "POOL": ["financial", "technical", "operational", "regulatory", "behavioral"],
+      "WATER SOFTENER": ["financial", "technical", "maintenance", "roi", "behavioral", "trust"],
+      "IND.R.O.": ["financial", "technical", "operational", "regulatory", "maintenance", "trust"],
+      "WTP": ["financial", "technical", "maintenance", "comparison", "trust"],
+      "FOUNTAIN": ["financial", "technical", "operational", "behavioral", "trust"],
+      "SOLAR-SWH": ["financial", "technical", "maintenance", "roi", "trust"],
+      "SOLAR-SPV": ["financial", "technical", "roi", "comparison", "trust"],
+      "SOLAR-MSSY": ["financial", "technical", "operational", "comparison", "trust"]
+    };
+
+    const STATE_KEY = "mentor_assist_state_v2";
+
+    const state = loadState();
+
+    const chatWindow = document.getElementById("chatWindow");
+    const messageInput = document.getElementById("messageInput");
+    const sendBtn = document.getElementById("sendBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const selectionHint = document.getElementById("selectionHint");
+
+    let typingEl = null;
+    let pendingRequest = false;
+
+    function loadState() {
+      try {
+        const raw = sessionStorage.getItem(STATE_KEY);
+        if (!raw) return { product: "", category: "", sessionId: crypto.randomUUID() };
+        const parsed = JSON.parse(raw);
+        return {
+          product: parsed.product || "",
+          category: parsed.category || "",
+          sessionId: parsed.sessionId || crypto.randomUUID()
+        };
+      } catch {
+        return { product: "", category: "", sessionId: crypto.randomUUID() };
+      }
+    }
+
+    function saveState() {
+      sessionStorage.setItem(STATE_KEY, JSON.stringify(state));
+    }
+
+    function clearState() {
+      state.product = "";
+      state.category = "";
+      state.sessionId = crypto.randomUUID();
+      saveState();
+    }
+
+    function scrollToBottom() {
+      chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    function setHint() {
+      if (!state.product) {
+        selectionHint.textContent = "No selection yet.";
+        messageInput.placeholder = "Choose a product first...";
+        messageInput.disabled = true;
+        sendBtn.disabled = true;
+        return;
+      }
+      if (!state.category) {
+        selectionHint.textContent = `Selected product: ${state.product}. Now choose a category.`;
+        messageInput.placeholder = "Choose a category first...";
+        messageInput.disabled = true;
+        sendBtn.disabled = true;
+        return;
+      }
+      selectionHint.textContent = `Selected: ${state.product} → ${state.category}. Now ask your question.`;
+      messageInput.placeholder = "Type your question...";
+      messageInput.disabled = false;
+      sendBtn.disabled = false;
+    }
+
+    function addMessage(role, content, options = {}) {
+      const row = document.createElement("div");
+      row.className = `message ${role}`;
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+
+      if (typeof content === "string") {
+        bubble.textContent = content;
+      } else {
+        bubble.appendChild(content);
+      }
+
+      row.appendChild(bubble);
+      chatWindow.appendChild(row);
+
+      if (options.scroll !== false) scrollToBottom();
+      return { row, bubble };
+    }
+
+    function addBotMessage(text, buttons = [], meta = "") {
+      const wrapper = document.createElement("div");
+
+      const title = document.createElement("div");
+      title.className = "bubble-title";
+      title.textContent = "Mentor Assist";
+
+      const body = document.createElement("div");
+      body.textContent = text;
+
+      wrapper.appendChild(title);
+      wrapper.appendChild(body);
+
+      if (meta) {
+        const small = document.createElement("small");
+        small.textContent = meta;
+        wrapper.appendChild(small);
+      }
+
+      if (buttons.length) {
+        const chipGroup = document.createElement("div");
+        chipGroup.className = "chip-group";
+        buttons.forEach(item => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip";
+          btn.textContent = item.label;
+          btn.onclick = item.onClick;
+          chipGroup.appendChild(btn);
+        });
+        wrapper.appendChild(chipGroup);
+      }
+
+      return addMessage("bot", wrapper);
+    }
+
+    function addUserMessage(text) {
+      return addMessage("user", text);
+    }
+
+    function removeTyping() {
+      if (typingEl && typingEl.parentNode) {
+        typingEl.parentNode.removeChild(typingEl);
+      }
+      typingEl = null;
+    }
+
+    function showTyping() {
+      removeTyping();
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "typing";
+      wrapper.innerHTML = "<span></span><span></span><span></span>";
+
+      const row = document.createElement("div");
+      row.className = "message bot";
+
+      const bubble = document.createElement("div");
+      bubble.className = "bubble";
+      bubble.appendChild(wrapper);
+
+      row.appendChild(bubble);
+      chatWindow.appendChild(row);
+      typingEl = row;
+      scrollToBottom();
+    }
+
+    function escapeText(text) {
+      return String(text || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    function renderProductChoices() {
+      const buttons = PRODUCTS.map(product => ({
+        label: product,
+        onClick: () => selectProduct(product)
+      }));
+
+      addBotMessage(
+        "Choose your product to begin. Once you select one, I’ll show the relevant categories inside the chat.",
+        buttons,
+        "Step 1 of 3"
+      );
+    }
+
+    function renderCategoryChoices() {
+      const categories = CATEGORIES[state.product] || [];
+      const buttons = categories.map(category => ({
+        label: category,
+        onClick: () => selectCategory(category)
+      }));
+
+      addBotMessage(
+        `You selected ${state.product}. Now choose the category that fits your issue best.`,
+        buttons,
+        "Step 2 of 3"
+      );
+    }
+
+    function renderQuestionPrompt() {
+      addBotMessage(
+        `Great. You selected ${state.product} → ${state.category}. Now type your question, and I’ll search the matching knowledge base records.`,
+        [],
+        "Step 3 of 3"
+      );
+      setHint();
+    }
+
+    function selectProduct(product) {
+      state.product = product;
+      state.category = "";
+      saveState();
+
+      addUserMessage(product);
+      setHint();
+      renderCategoryChoices();
+    }
+
+    function selectCategory(category) {
+      state.category = category;
+      saveState();
+
+      addUserMessage(category);
+      renderQuestionPrompt();
+      setHint();
+    }
+
+    async function sendToN8n(question) {
+      const payload = {
+        sessionId: state.sessionId,
+        product: state.product,
+        category: state.category,
+        question: question,
+        rawMessage: question,
+        source: "frontend_chat"
+      };
+
+      const res = await fetch(WEBHOOK_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
         },
-      },
-    });
-  </script>
+        body: JSON.stringify(payload)
+      });
 
+      const text = await res.text();
+
+      try {
+        return JSON.parse(text);
+      } catch {
+        return text;
+      }
+    }
+
+    function extractAnswer(data) {
+      if (typeof data === "string") return data;
+
+      if (!data || typeof data !== "object") return "I couldn't read the response from the server.";
+
+      return (
+        data.answer ||
+        data.message ||
+        data.response ||
+        data.output ||
+        data.text ||
+        data.result ||
+        (Array.isArray(data) ? JSON.stringify(data, null, 2) : JSON.stringify(data, null, 2))
+      );
+    }
+
+    async function submitQuestion() {
+      const question = messageInput.value.trim();
+      if (!question || pendingRequest) return;
+
+      if (!state.product || !state.category) {
+        addBotMessage("Please select a product and category first.");
+        return;
+      }
+
+      addUserMessage(question);
+      messageInput.value = "";
+      pendingRequest = true;
+      sendBtn.disabled = true;
+      messageInput.disabled = true;
+      showTyping();
+
+      try {
+        const data = await sendToN8n(question);
+        removeTyping();
+
+        const answer = extractAnswer(data);
+        addBotMessage(
+          answer,
+          [],
+          "Response from workflow"
+        );
+      } catch (err) {
+        removeTyping();
+        addBotMessage(
+          "I could not reach the workflow right now. Please check the webhook or try again.",
+          [],
+          "Connection error"
+        );
+      } finally {
+        pendingRequest = false;
+        setHint();
+        if (state.product && state.category) {
+          messageInput.disabled = false;
+          sendBtn.disabled = false;
+          messageInput.focus();
+        }
+      }
+    }
+
+    resetBtn.addEventListener("click", () => {
+      clearState();
+      chatWindow.innerHTML = "";
+      pendingRequest = false;
+      removeTyping();
+      setHint();
+      bootConversation();
+      messageInput.value = "";
+      messageInput.focus();
+    });
+
+    sendBtn.addEventListener("click", submitQuestion);
+
+    messageInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        submitQuestion();
+      }
+    });
+
+    function bootConversation() {
+      chatWindow.innerHTML = "";
+
+      addBotMessage(
+        "Namaste! I’m Mentor Assist from Mentor Water Experts. Start by choosing a product below.",
+        PRODUCTS.map(product => ({
+          label: product,
+          onClick: () => selectProduct(product)
+        })),
+        "Welcome"
+      );
+
+      if (state.product) {
+        addBotMessage(`Resuming from your last selection: ${state.product}.`, [], "Session restored");
+        renderCategoryChoices();
+
+        if (state.category) {
+          addBotMessage(`Last selected category: ${state.category}. You can ask your question now.`, [], "Session restored");
+        }
+      }
+    }
+
+    setHint();
+    bootConversation();
+
+    if (state.product && state.category) {
+      messageInput.disabled = false;
+      sendBtn.disabled = false;
+      messageInput.placeholder = "Type your question...";
+    }
+  </script>
 </body>
 </html>
